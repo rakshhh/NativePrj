@@ -1,12 +1,43 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import Header from './components/header/Header';
+import Menu from './components/menu/Menu';
+import Body from './components/body/Body'
+import Services from './components/services/Services';
+import Design from './components/design/Design';
+import Team from './components/team/Team';
+import Gallery from './components/gallery/Gallery';
+import Commands from './components/command/Command';
+import ContactUs from './components/contact/Contact';
+import Footer from './components/footer/Footer';
+import { useRef } from 'react';
+
 
 export default function App() {
+
+  const scrollRef = useRef<ScrollView>(null);
+
+  const goTop = ()=>{
+    scrollRef.current?.scrollTo({
+      y:0,
+      animated: true,
+    })
+  }
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
+    <ScrollView style={styles.container} ref={scrollRef}>
       <StatusBar style="auto" />
-    </View>
+      <Header/>
+      <Menu/>
+      <Body/>
+      <Services/>
+      <Design/>
+      <Team/>
+      <Gallery/>
+      <Commands/>
+      <ContactUs/>
+      <Footer goTop={goTop}/>
+    </ScrollView>
   );
 }
 
@@ -14,7 +45,5 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 });
